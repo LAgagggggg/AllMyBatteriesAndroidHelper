@@ -1,0 +1,18 @@
+[versions]
+agp = "9.5.3"
+kotlin = "2.4.21"
+ktor = "3.3.3"
+
+[libraries]
+activity = "androidx.activity:activity-compose:1.9.3"
+bom = "androidx.compose:compose-bom:2025.09.01"
+material = { module = "androidx.compose.material3:material3" }
+coroutines = "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2"
+cio = { module = "io.ktor:ktor-server-cio", version.ref = "ktor" }
+jmdns = "org.jmdns:jmdns:3.6.2"
+junit = "junit:junit:4.13.2"
+json = "org.json:json:20250517"
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+jetbrains-kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
