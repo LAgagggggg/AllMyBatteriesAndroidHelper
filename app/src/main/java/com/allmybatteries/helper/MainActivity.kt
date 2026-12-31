@@ -15,6 +15,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -37,6 +39,30 @@ class MainActivity : ComponentActivity() {
     private var notifications by mutableStateOf(false)
     private var batteryState by mutableStateOf<Reading?>(null)
     private val permission = registerForActivityResult(RequestPermission()) { notifications = it }
+    private var bleEnabled by mutableStateOf(false)
+    private val bleRequest = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions()
+    ) {
+        if (canAdvertise()) setBluetooth(true) else Sharing.ble.value = BleState.Permission
+    }
+
+    private fun setBluetooth(enabled: Boolean) {
+        if (enabled && !canAdvertise()) {
+            if (Sharing.ble.value == BleState.Permission &&
+                blePermissions.none { shouldShowRequestPermissionRationale(it) }) {
+                settings()
+            } else {
+                bleRequest.launch(blePermissions)
+            }
+            return
+        }
+        bleEnabled = enabled
+        val id = if (enabled) preferences.getString(BLE_ID, null) ?: java.util.UUID.randomUUID().toString() else null
+        preferences.edit().putString(BLE_ID, id).apply()
+        if (!enabled) Sharing.ble.value = BleState.Off
+        if (preferences.getBoolean("sharing", false)) startSharing()
+    }
+
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) { batteryState = intent.reading() }
     }
@@ -66,6 +92,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        bleEnabled = preferences.contains(BLE_ID)
         notifications = getSystemService(NotificationManager::class.java).areNotificationsEnabled()
         power = when {
             Build.VERSION.SDK_INT >= 28 && getSystemService(ActivityManager::class.java).isBackgroundRestricted ->
@@ -77,7 +104,8 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun settings(action: String = Settings.ACTION_APPLICATION_DETAILS_SETTINGS) {
-        val intent = Intent(action, Uri.parse("package:$packageName"))
+        val intent = Intent(action)
+        if (action != Settings.ACTION_BLUETOOTH_SETTINGS) intent.data = Uri.parse("package:$packageName")
         if (Build.VERSION.SDK_INT >= 26 && action == Settings.ACTION_APP_NOTIFICATION_SETTINGS) {
             intent.data = null
             intent.putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
@@ -96,7 +124,9 @@ class MainActivity : ComponentActivity() {
         var edit by remember { mutableStateOf(false) }
         var help by remember { mutableStateOf<Int?>(null) }
         val colors = MaterialTheme.colorScheme
-        val active = status == Status.Sharing
+        val ble by Sharing.ble.collectAsStateWithLifecycle()
+        val paused = status == Status.Paused || status == Status.Failed
+        val active = !paused && (status == Status.Sharing || ble.sharing)
         val accent = if (isSystemInDarkTheme()) Color(0xFF66E3BA) else Color(0xFF00765A)
         val tint = if (active) accent else colors.onSurfaceVariant
 
@@ -122,7 +152,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
             Spacer(Modifier.height(18.dp))
-            Text(stringResource(status.label), color = tint, fontWeight = FontWeight.SemiBold,
+            Text(stringResource(status.headline(ble)), color = tint, fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.background(tint.copy(alpha = .10f), RoundedCornerShape(50))
                     .padding(horizontal = 16.dp, vertical = 7.dp))
             Spacer(Modifier.height(22.dp))
@@ -131,6 +161,30 @@ class MainActivity : ComponentActivity() {
                     Detail(R.string.name, name, { edit = true })
                     Detail(R.string.wifi, stringResource(if (address != null) R.string.connected else R.string.offline),
                         { startActivity(Intent(Settings.ACTION_WIFI_SETTINGS)) })
+                    Row(Modifier.fillMaxWidth()
+                        .toggleable(bleEnabled, enabled = !paused, role = Role.Switch, onValueChange = ::setBluetooth)
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(stringResource(R.string.ble_title), style = MaterialTheme.typography.bodyMedium)
+                            Text(stringResource(if (paused) R.string.paused else ble.label),
+                                style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                        }
+                        Switch(checked = bleEnabled, enabled = !paused, onCheckedChange = null)
+                    }
+                    if (!paused && ble == BleState.ActiveNameTooLong) {
+                        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+                            .background(colors.tertiaryContainer, RoundedCornerShape(12.dp))
+                            .padding(start = 12.dp, end = 12.dp, top = 12.dp)) {
+                            Text(stringResource(R.string.ble_name_warning, MAX_NAME_BYTES),
+                                style = MaterialTheme.typography.bodySmall, color = colors.onTertiaryContainer)
+                            TextButton(onClick = { settings(Settings.ACTION_BLUETOOTH_SETTINGS) },
+                                modifier = Modifier.align(Alignment.End)) {
+                                Text(stringResource(R.string.ble_settings), color = colors.onTertiaryContainer,
+                                    fontWeight = FontWeight.SemiBold)
+                            }
+                        }
+                    }
                     Detail(R.string.background, stringResource(power), { settings() })
                     Detail(R.string.autostart, stringResource(R.string.check_settings)) {
                         help = R.string.autostart
@@ -144,7 +198,6 @@ class MainActivity : ComponentActivity() {
                 }
             }
             Spacer(Modifier.height(20.dp))
-            val paused = status == Status.Paused || status == Status.Failed
             Button(onClick = {
                 preferences.edit().putBoolean("sharing", paused).apply()
                 if (paused) startSharing() else {
@@ -169,6 +222,9 @@ class MainActivity : ComponentActivity() {
                     else settings()
                 }) { Text(stringResource(R.string.notifications)) }
             }
+            Text(stringResource(R.string.ble_note), style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant)
+            Spacer(Modifier.height(8.dp))
             Text(stringResource(R.string.privacy), style = MaterialTheme.typography.bodySmall,
                 color = colors.onSurfaceVariant)
         }

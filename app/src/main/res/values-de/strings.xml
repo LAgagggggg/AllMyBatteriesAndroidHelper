@@ -41,4 +41,14 @@
     <string name="check_settings">Einstellungen prüfen</string>
     <string name="system_settings">Einstellungen öffnen</string>
     <string name="boot_guide">In den Einstellungen nach „Autostart“ suchen und AllMyBatteries Helper zulassen. Manche Geräte haben keinen eigenen Schalter.</string>
+    <string name="ble_off">Aus</string>
+    <string name="ble_waiting">Bluetooth einschalten</string>
+    <string name="ble_active">Freigabe über Bluetooth</string>
+    <string name="ble_both">Freigabe über WLAN und Bluetooth</string>
+    <string name="ble_permission">Zugriff auf Geräte in der Nähe in den Einstellungen erlauben</string>
+    <string name="ble_unsupported">Bluetooth-Werbung nicht verfügbar</string>
+    <string name="ble_title">Bluetooth X Track</string>
+    <string name="ble_note">Während der Bluetooth-Freigabe können Geräte in der Nähe den Bluetooth-Namen und den Akkustand dieses Geräts lesen.</string>
+    <string name="ble_name_warning">Der Bluetooth-Name ist zu lang für die Übertragung. Das Gerät erscheint eventuell nicht in der Bluetooth-Suche von AllMyBatteries. WLAN und X Track funktionieren weiterhin. Kürze den Bluetooth-Namen in den Systemeinstellungen auf höchstens %1$d UTF-8-Bytes.</string>
+    <string name="ble_settings">Bluetooth-Einstellungen</string>
 </resources>

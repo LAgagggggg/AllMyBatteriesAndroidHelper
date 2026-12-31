@@ -41,4 +41,14 @@
     <string name="check_settings">Check settings</string>
     <string name="system_settings">Open Settings</string>
     <string name="boot_guide">Search Settings for “autostart”. If available, allow AllMyBatteries Helper to start automatically. Some devices have no separate switch.</string>
+    <string name="ble_off">Off</string>
+    <string name="ble_waiting">Turn on Bluetooth</string>
+    <string name="ble_active">Sharing via Bluetooth</string>
+    <string name="ble_both">Sharing via Wi-Fi and Bluetooth</string>
+    <string name="ble_permission">Allow Nearby devices in Settings</string>
+    <string name="ble_unsupported">Bluetooth advertising unavailable</string>
+    <string name="ble_title">Bluetooth X Track</string>
+    <string name="ble_note">Nearby devices can see the Bluetooth name and read the battery percentage while Bluetooth sharing is active.</string>
+    <string name="ble_name_warning">The Bluetooth name is too long to broadcast. This device may not appear in Bluetooth searches in AllMyBatteries. Wi-Fi and X Track still work. Shorten the system Bluetooth name to %1$d UTF-8 bytes or less.</string>
+    <string name="ble_settings">Bluetooth settings</string>
 </resources>

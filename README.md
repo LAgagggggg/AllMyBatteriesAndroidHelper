@@ -15,6 +15,14 @@ See the battery level and charging status of an Android phone or tablet in AllMy
 
 **Upgrading from 1.0?** The official signing key changed in 1.1. Uninstall 1.0 before installing 1.1. Local settings will be lost and you may need to add the device again.
 
+## Bluetooth X Track (experimental)
+
+On devices that support BLE advertising, turn on **Bluetooth X Track** and grant Nearby devices access if prompted. AllMyBatteries links the device automatically the next time it reads the battery over Wi-Fi. The app then uses the latest battery percentage from Bluetooth or Wi-Fi. Charging status still requires Wi-Fi.
+
+For Bluetooth-only tracking, look for the Android system Bluetooth name in the Bluetooth device picker. This creates a separate device and needs no Wi-Fi. If the name exceeds 29 UTF-8 bytes, shorten it in Android settings and restart sharing.
+
+Bluetooth sharing is off by default. While enabled, nearby devices can see the system Bluetooth name and random identifier and read the percentage without pairing. Switching Bluetooth X Track off and on changes the identifier and the next Wi-Fi reading updates the link automatically. Pause sharing to stop both Wi-Fi and Bluetooth.
+
 ## Privacy
 
 **Pause sharing before joining a public network.** Anyone who can reach the listener can read the device name, model, Android ID, battery level and charging status. The protocol uses unencrypted HTTP without pairing or authentication. Pausing stops the listener and Bonjour advertisement and persists across restarts.

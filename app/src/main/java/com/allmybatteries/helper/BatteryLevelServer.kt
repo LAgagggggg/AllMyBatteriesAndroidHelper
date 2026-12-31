@@ -39,10 +39,9 @@ class BatteryLevelServer(private val context: Context) {
                         call.respondText("", status = HttpStatusCode.ServiceUnavailable)
                         return@get
                     }
-                    call.respondText(battery.json(context.deviceName, id, Build.MODEL), ContentType.Application.Json)
-                    val now = System.currentTimeMillis()
-                    Sharing.lastRead.value = now
-                    context.preferences.edit().putLong("lastRead", now).apply()
+                    val identity = context.preferences.getString(BLE_ID, null)
+                    call.respondText(battery.json(context.deviceName, id, Build.MODEL, identity), ContentType.Application.Json)
+                    context.recordRead()
                 }
             }
         }

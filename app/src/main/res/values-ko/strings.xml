@@ -41,4 +41,14 @@
     <string name="check_settings">설정 확인</string>
     <string name="system_settings">설정 열기</string>
     <string name="boot_guide">설정에서 ‘자동 시작’을 검색하고 해당 항목이 있으면 AllMyBatteries 도우미의 자동 시작을 허용하세요. 일부 기기에는 별도 설정이 없습니다.</string>
+    <string name="ble_off">꺼짐</string>
+    <string name="ble_waiting">블루투스를 켜세요</string>
+    <string name="ble_active">블루투스로 공유 중</string>
+    <string name="ble_both">Wi-Fi 및 블루투스로 공유 중</string>
+    <string name="ble_permission">설정에서 근처 기기 권한을 허용하세요</string>
+    <string name="ble_unsupported">블루투스 광고 사용 불가</string>
+    <string name="ble_title">블루투스 X Track</string>
+    <string name="ble_note">블루투스 공유 중에는 근처 기기가 이 기기의 블루투스 이름과 배터리 잔량을 읽을 수 있습니다.</string>
+    <string name="ble_name_warning">블루투스 이름이 너무 길어 전송할 수 없습니다. AllMyBatteries에서 블루투스 기기를 추가할 때 이 기기가 검색되지 않을 수 있습니다. Wi-Fi 공유와 X Track은 계속 작동합니다. 시스템 설정에서 블루투스 이름을 UTF-8 기준 %1$d바이트 이내로 줄여 주세요.</string>
+    <string name="ble_settings">블루투스 설정</string>
 </resources>

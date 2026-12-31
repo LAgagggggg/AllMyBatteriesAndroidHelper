@@ -41,4 +41,14 @@
     <string name="check_settings">查看设置</string>
     <string name="system_settings">打开系统设置</string>
     <string name="boot_guide">在系统设置中搜索「自启动」。如果有这个选项，请允许 AllMyBatteries 助手自启动。部分设备没有单独的开关。</string>
+    <string name="ble_off">已关闭</string>
+    <string name="ble_waiting">请打开蓝牙</string>
+    <string name="ble_active">正在通过蓝牙共享</string>
+    <string name="ble_both">正在通过 Wi-Fi 和蓝牙共享</string>
+    <string name="ble_permission">请在设置中允许访问附近的设备</string>
+    <string name="ble_unsupported">此设备不支持蓝牙广播</string>
+    <string name="ble_title">蓝牙 X Track</string>
+    <string name="ble_note">蓝牙共享期间，附近的设备可以看到本机的蓝牙名称并读取电量百分比。</string>
+    <string name="ble_name_warning">系统蓝牙名称过长，无法随蓝牙广播发送。通过 AllMyBatteries 添加蓝牙设备时，可能搜不到本机。Wi-Fi 共享和 X Track 不受影响。请在系统设置中将蓝牙名称缩短至 %1$d 个 UTF-8 字节以内，例如「我的平板」。</string>
+    <string name="ble_settings">蓝牙设置</string>
 </resources>

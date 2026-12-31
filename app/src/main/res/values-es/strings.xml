@@ -41,4 +41,14 @@
     <string name="check_settings">Ver ajustes</string>
     <string name="system_settings">Abrir ajustes</string>
     <string name="boot_guide">Busca «Inicio automático» en Ajustes. Si aparece, permite el inicio automático de AllMyBatteries Helper. Algunos dispositivos no tienen esta opción.</string>
+    <string name="ble_off">Desactivado</string>
+    <string name="ble_waiting">Activa Bluetooth</string>
+    <string name="ble_active">Compartiendo por Bluetooth</string>
+    <string name="ble_both">Compartiendo por Wi-Fi y Bluetooth</string>
+    <string name="ble_permission">Permite el acceso a dispositivos cercanos en Ajustes</string>
+    <string name="ble_unsupported">Emisión Bluetooth no disponible</string>
+    <string name="ble_title">X Track por Bluetooth</string>
+    <string name="ble_note">Al compartir por Bluetooth, los dispositivos cercanos pueden ver el nombre Bluetooth y el porcentaje de batería de este dispositivo.</string>
+    <string name="ble_name_warning">El nombre Bluetooth es demasiado largo para emitirse. Es posible que este dispositivo no aparezca en las búsquedas Bluetooth de AllMyBatteries. Wi-Fi y X Track siguen funcionando. Acorta el nombre Bluetooth del sistema a un máximo de %1$d bytes en UTF-8.</string>
+    <string name="ble_settings">Ajustes de Bluetooth</string>
 </resources>

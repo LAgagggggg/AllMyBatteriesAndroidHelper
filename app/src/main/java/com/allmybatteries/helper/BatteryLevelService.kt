@@ -48,6 +48,7 @@ class BatteryLevelService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val notifications by lazy { getSystemService(NotificationManager::class.java) }
     private var monitor: Job? = null
+    private val bleIdentity = MutableStateFlow<Pair<String, Boolean>?>(null)
     private var battery: Reading? = null
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -74,11 +75,30 @@ class BatteryLevelService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
+        bleIdentity.value = preferences.getString(BLE_ID, null)?.let { it to canAdvertise() }
         if (monitor?.isActive == true) return START_STICKY
         Sharing.status.value = Status.Waiting
         startForeground(NOTIFICATION, notification())
         monitor = scope.launch {
-            launch { Sharing.status.collect { notifications.notify(NOTIFICATION, notification()) } }
+            launch {
+                combine(Sharing.status, Sharing.ble) { wifi, ble -> wifi to ble }
+                    .collect { notifications.notify(NOTIFICATION, notification()) }
+            }
+            launch(Dispatchers.IO) {
+                bleIdentity.collectLatest { config ->
+                    val identity = config?.first
+                    Sharing.ble.value = BleState.Off
+                    if (identity != null) {
+                        try {
+                            applicationContext.monitorBluetooth(java.util.UUID.fromString(identity))
+                        } catch (e: Exception) {
+                            currentCoroutineContext().ensureActive()
+                            Log.w("Helper", "Bluetooth unavailable", e)
+                            Sharing.ble.value = BleState.Unsupported
+                        }
+                    }
+                }
+            }
             wifiAddresses().retryWhen { error, _ ->
                 Log.w("Helper", "Wi-Fi monitoring unavailable", error)
                 Sharing.status.value = Status.Retrying
@@ -120,7 +140,7 @@ class BatteryLevelService : Service() {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         return NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_status)
-            .setContentTitle(getString(Sharing.status.value.label))
+            .setContentTitle(getString(Sharing.status.value.headline(Sharing.ble.value)))
             .setContentText(battery?.let {
                 getString(R.string.summary, it.level, getString(if (it.charging) R.string.charging else R.string.on_battery))
             } ?: getString(R.string.app_name))
@@ -129,6 +149,7 @@ class BatteryLevelService : Service() {
 
     override fun onDestroy() {
         scope.cancel()
+        Sharing.ble.value = BleState.Off
         unregisterReceiver(receiver)
         Sharing.status.value = Status.Paused
         super.onDestroy()

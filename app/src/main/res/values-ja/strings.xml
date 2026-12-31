@@ -41,4 +41,14 @@
     <string name="check_settings">設定を確認</string>
     <string name="system_settings">設定を開く</string>
     <string name="boot_guide">設定で「自動起動」を検索し、項目があれば AllMyBatteries ヘルパーの自動起動を許可してください。機種によっては設定がありません。</string>
+    <string name="ble_off">オフ</string>
+    <string name="ble_waiting">Bluetooth をオンにしてください</string>
+    <string name="ble_active">Bluetooth で共有中</string>
+    <string name="ble_both">Wi-Fi と Bluetooth で共有中</string>
+    <string name="ble_permission">設定で付近のデバイスへのアクセスを許可してください</string>
+    <string name="ble_unsupported">Bluetooth 広告を利用できません</string>
+    <string name="ble_title">Bluetooth X Track</string>
+    <string name="ble_note">Bluetooth 共有中は付近のデバイスがこの端末の Bluetooth 名とバッテリー残量を読み取れます。</string>
+    <string name="ble_name_warning">Bluetooth 名が長すぎるため送信できません。AllMyBatteries で Bluetooth デバイスを追加するときに、この端末が見つからない場合があります。Wi-Fi 共有と X Track は引き続き使えます。システム設定で Bluetooth 名を UTF-8 で %1$d バイト以内に短くしてください。</string>
+    <string name="ble_settings">Bluetooth 設定</string>
 </resources>

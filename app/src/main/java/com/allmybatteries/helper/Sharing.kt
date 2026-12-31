@@ -16,6 +16,12 @@ enum class Status(val label: Int) {
     Sharing(R.string.sharing), Retrying(R.string.retrying), Failed(R.string.failed)
 }
 
+fun Status.headline(ble: BleState): Int = when {
+    !ble.sharing || this == Status.Paused || this == Status.Failed -> label
+    this == Status.Sharing -> R.string.ble_both
+    else -> R.string.ble_active
+}
+
 data class Reading(val level: Int, val charging: Boolean)
 
 fun reading(level: Int, scale: Int, status: Int): Reading? {
@@ -32,14 +38,21 @@ fun Intent.reading() = reading(
 
 fun Context.battery() = registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))?.reading()
 
-fun Reading.json(name: String, id: String, model: String): String = JSONObject()
+fun Reading.json(name: String, id: String, model: String, bleService: String? = null): String = JSONObject()
     .put("deviceName", name)
     .put("uuid", id)
     .put("model", model)
     .put("type", "Android")
     .put("batteryLevel", level)
     .put("isCharging", charging)
+    .putOpt(BLE_ID, bleService)
     .toString()
+
+fun Context.recordRead() {
+    val now = System.currentTimeMillis()
+    Sharing.lastRead.value = now
+    preferences.edit().putLong("lastRead", now).apply()
+}
 
 val Context.preferences get() = getSharedPreferences("helper", Context.MODE_PRIVATE)
 val Context.deviceName: String get() = preferences.getString("name", null)?.takeIf { it.isNotBlank() }
@@ -47,6 +60,7 @@ val Context.deviceName: String get() = preferences.getString("name", null)?.take
         .getOrNull()?.takeIf { it.isNotBlank() } ?: Build.MODEL
 
 object Sharing {
+    val ble = MutableStateFlow(BleState.Off)
     val status = MutableStateFlow(Status.Paused)
     val lastRead = MutableStateFlow(0L)
 }

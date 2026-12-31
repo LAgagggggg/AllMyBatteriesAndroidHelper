@@ -20,6 +20,31 @@ import java.util.concurrent.TimeUnit
 
 // Run on an isolated test device connected to IPv4 Wi-Fi.
 class SharingTest {
+    @Test fun bluetoothNameFitsSeparateScanResponse() {
+        assertFalse(nameTooLong(null))
+        assertFalse(nameTooLong("平".repeat(9) + "ab"))
+        assertTrue(nameTooLong("平".repeat(10)))
+        assertTrue(nameTooLong("a".repeat(26) + "📱"))
+        assertEquals(R.string.ble_both, Status.Sharing.headline(BleState.ActiveNameTooLong))
+        assertEquals(R.string.ble_active, Status.Waiting.headline(BleState.ActiveNameTooLong))
+        assertEquals(R.string.paused, Status.Paused.headline(BleState.ActiveNameTooLong))
+        assertNull(nameResponse(null))
+        assertNull(nameResponse("  "))
+        assertTrue(nameResponse("拯救者平板 Y700")!!.includeDeviceName)
+        assertTrue(nameResponse("平".repeat(9) + "ab")!!.includeDeviceName)
+        assertNull(nameResponse("平".repeat(10)))
+    }
+
+    @Test fun bluetoothProfile() {
+        val identity = java.util.UUID.randomUUID()
+        val (battery, marker) = batteryServices(identity)
+        assertEquals("0000180f-0000-1000-8000-00805f9b34fb", battery.uuid.toString())
+        val level = battery.characteristics.single()
+        assertEquals("00002a19-0000-1000-8000-00805f9b34fb", level.uuid.toString())
+        assertEquals(android.bluetooth.BluetoothGattCharacteristic.PROPERTY_READ, level.properties)
+        assertEquals(identity, marker.uuid)
+    }
+
     @Test fun discoverAndRead() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val id = Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID)

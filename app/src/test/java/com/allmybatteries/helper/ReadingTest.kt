@@ -6,6 +6,14 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ReadingTest {
+    @Test fun bluetoothIsOptionalAndKeepsTheNetworkIdentity() {
+        val token = java.util.UUID.randomUUID().toString()
+        val data = JSONObject(Reading(0, false).json("Tablet", "abc", "Android", token))
+        assertEquals(token, data["bleService"])
+        assertEquals("abc", data["uuid"])
+        assertEquals(0, data["batteryLevel"])
+    }
+
     @Test fun invalidSamplesNeverBecomeBatteryPercentages() {
         assertNull(reading(-1, 100, BATTERY_STATUS_UNKNOWN))
         assertNull(reading(0, 0, BATTERY_STATUS_UNKNOWN))
