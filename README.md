@@ -13,7 +13,7 @@ See the battery level and charging status of an Android phone or tablet in AllMy
 3. In AllMyBatteries on your Apple device, open **Add Device → Experimental Devices → Android**. Allow local network access, then select the Android device.
 4. Check **Last read** on Android. This records the last successful response to any client. Tap **Device name** to choose a name.
 
-**Upgrading from 1.0?** The official signing key changed in 1.1. Uninstall 1.0 before installing 1.1. Local settings will be lost and you may need to add the device again.
+**Upgrading from 1.0?** The official signing key changed in 1.1. Uninstall 1.0 before installing 1.2. Uninstalling clears local settings and you may need to add the device again. If you already have 1.1, you can upgrade directly.
 
 ## Bluetooth X Track (experimental)
 
@@ -45,7 +45,7 @@ Use JDK 21, Android SDK platform 37.0 and build tools 36.0.0. Set `ANDROID_HOME`
 
 The debug APK is in `app/build/outputs/apk/debug/`. The release build is unsigned. Use a separate test device or profile for development builds. A differently signed build cannot update an official installation.
 
-To check an official 1.1 APK, run `apksigner verify --print-certs AllMyBatteriesHelper-1.1.apk`. The signing certificate SHA-256 fingerprint is `45c3e8ad5d27baa66b61c18613956f1761835ff05c3c5802aa7dac2490177320`.
+To check an official 1.2 APK, run `apksigner verify --print-certs AllMyBatteriesHelper-1.2.apk`. The signing certificate SHA-256 fingerprint is `45c3e8ad5d27baa66b61c18613956f1761835ff05c3c5802aa7dac2490177320`.
 
 ## Contributing and license
 
