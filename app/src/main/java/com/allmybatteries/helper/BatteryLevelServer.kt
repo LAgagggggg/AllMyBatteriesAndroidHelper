@@ -16,6 +16,8 @@ import io.ktor.server.routing.routing
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.net.Inet4Address
 import java.net.InetSocketAddress
 import java.net.Socket
@@ -25,9 +27,13 @@ import javax.jmdns.ServiceInfo
 private const val PORT = 10868
 private const val TYPE = "_amb-battery._tcp.local."
 
+// Android may recreate the service while its previous instance is still closing
+// mDNS and the HTTP listener. Keep ownership of the port until stop() returns.
+private val listenerLock = Mutex()
+
 // One Wi-Fi address owns the listener, multicast lock and advertisement together.
 class BatteryLevelServer(private val context: Context) {
-    suspend fun serve(address: Inet4Address, ready: () -> Unit) {
+    suspend fun serve(address: Inet4Address, ready: () -> Unit): Unit = listenerLock.withLock {
         val id = requireNotNull(Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID))
         val host = "AMB_$id"
         val server = embeddedServer(CIO, host = requireNotNull(address.hostAddress), port = PORT) {

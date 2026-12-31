@@ -45,6 +45,34 @@ class SharingTest {
         assertEquals(identity, marker.uuid)
     }
 
+    @Test fun rapidSharingRestart() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val service = Intent(context, BatteryLevelService::class.java)
+        val previous = context.preferences.getBoolean("sharing", true)
+        context.preferences.edit().putBoolean("sharing", true).apply()
+        try {
+            ActivityScenario.launch(MainActivity::class.java).use {
+                runBlocking {
+                    suspend fun awaitStatus(status: Status) {
+                        withTimeout(20_000) { Sharing.status.first { it == status } }
+                    }
+                    awaitStatus(Status.Sharing)
+                    repeat(3) {
+                        context.preferences.edit().putBoolean("sharing", false).apply()
+                        context.stopService(service)
+                        awaitStatus(Status.Paused)
+                        context.preferences.edit().putBoolean("sharing", true).apply()
+                        context.startSharing()
+                        awaitStatus(Status.Sharing)
+                    }
+                }
+            }
+        } finally {
+            context.preferences.edit().putBoolean("sharing", previous).apply()
+            context.stopService(service)
+        }
+    }
+
     @Test fun discoverAndRead() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val id = Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID)
