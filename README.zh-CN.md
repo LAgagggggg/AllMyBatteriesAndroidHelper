@@ -1,8 +1,8 @@
 # AllMyBatteries 安卓助手
 
-[English](README.md) · [下载 APK](https://github.com/LAgagggggg/AllMyBatteriesAndroidHelper/releases/latest) · [通信协议](PROTOCOL.md)
+[English](README.md) · [下载 APK](https://allmybatteries.jylljy.com/zh-Hans/android-helper/) · [GitHub Releases](https://github.com/LAgagggggg/AllMyBatteriesAndroidHelper/releases/latest) · [通信协议](PROTOCOL.md)
 
-在 Apple 设备的 AllMyBatteries 中查看安卓手机或平板的电量和充电状态。助手通过本地 Wi-Fi 共享数据，无需注册账号或经过云端中转。
+在 Apple 设备的 [AllMyBatteries](https://allmybatteries.jylljy.com/zh-Hans/) 中查看安卓手机或平板的电量和充电状态。助手通过本地 Wi-Fi 共享数据，无需注册账号或经过云端中转。
 
 <img src="docs/dashboard-zh.png" width="260" alt="安卓助手的电量、共享状态与上次读取时间">
 

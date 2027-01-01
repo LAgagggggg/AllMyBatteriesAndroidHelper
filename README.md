@@ -1,8 +1,8 @@
 # AllMyBatteries Android Helper
 
-[简体中文](README.zh-CN.md) · [Download APK](https://github.com/LAgagggggg/AllMyBatteriesAndroidHelper/releases/latest) · [Protocol](PROTOCOL.md)
+[简体中文](README.zh-CN.md) · [Download APK](https://allmybatteries.jylljy.com/android-helper/) · [GitHub Releases](https://github.com/LAgagggggg/AllMyBatteriesAndroidHelper/releases/latest) · [Protocol](PROTOCOL.md)
 
-See the battery level and charging status of an Android phone or tablet in AllMyBatteries on your Apple devices. The helper shares readings over local Wi-Fi without an account or a cloud relay.
+See the battery level and charging status of an Android phone or tablet in [AllMyBatteries](https://allmybatteries.jylljy.com/) on your Apple devices. The helper shares readings over local Wi-Fi without an account or a cloud relay.
 
 <img src="docs/dashboard.png" width="260" alt="Battery level, sharing status and last read time on Android">
 
